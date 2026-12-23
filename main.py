@@ -1,21 +1,16 @@
-"""The mosquito that found you at 3 a.m. sends its invoice."""
+"""The Mosquito That Found You at 3 A.M. — one-line entry."""
 
-from pathlib import Path
-
-# Time, place, bite spot: named, then billed as therapy.
-LINE = (
-    "3 a.m., above the pillow, your ear. "
-    "You slapped yourself. I billed it as couples therapy."
-)
-CAP = 100
+# The mosquito keeps office hours: 3 a.m., right by the ear.
+ENTRY = "3 a.m., above the pillow, your ear. You slapped yourself. I billed it as couples therapy."
 
 
-def bite() -> None:
-    assert 1 <= len(LINE) <= CAP, len(LINE)
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(LINE + "\n", encoding="utf-8")
+def main() -> None:
+    assert ENTRY.strip(), "entry must not be blank"
+    assert len(ENTRY.split()) <= 20, "entry must stay within the 20-word limit"
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    bite()
+    main()
